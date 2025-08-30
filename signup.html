@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - FinWise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #00d09c;
+            --dark-green: #0a9774;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --text-primary: #2d3748;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background-image: linear-gradient(to top right, #d1fae5, #e0f2fe);
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: var(--dark-green);
+        }
+    </style>
+</head>
+<body class="antialiased flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md">
+        <div class="card p-8 space-y-6">
+            <div class="flex flex-col items-center space-y-2">
+                <svg class="h-12 w-12 text-primary-green" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.25 15.5v-3.5h2.5v3.5h-2.5zm0-5.5v-5h2.5v5h-2.5z"/></svg>
+                <h1 class="text-3xl font-bold text-gray-800">Create your Account</h1>
+                <p class="text-gray-500">Get started with FinWise today.</p>
+            </div>
+            
+            <form id="signupForm" class="space-y-4">
+                <div>
+                    <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required class="mt-1 block w-full bg-white/50 border border-gray-300 rounded-lg shadow-sm py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary-green">
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required class="mt-1 block w-full bg-white/50 border border-gray-300 rounded-lg shadow-sm py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary-green">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required class="mt-1 block w-full bg-white/50 border border-gray-300 rounded-lg shadow-sm py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary-green">
+                </div>
+                 <div>
+                    <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required class="mt-1 block w-full bg-white/50 border border-gray-300 rounded-lg shadow-sm py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary-green">
+                </div>
+                <div>
+                    <button type="submit" class="w-full btn-primary font-semibold py-3 px-4 rounded-lg text-lg">Create Account</button>
+                </div>
+            </form>
+        </div>
+        <p class="text-center text-sm text-gray-600 mt-6">
+            Already have an account? <a href="./index.html" class="font-semibold text-primary-green hover:text-dark-green">Login</a>
+        </p>
+    </div>
+
+    <script>
+        // --- SIGNUP SIMULATION ---
+        const signupForm = document.getElementById('signupForm');
+
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match. Please try again.");
+                return;
+            }
+
+            // In a real app, you would create the user account here.
+            alert("Account created successfully! Redirecting to dashboard...");
+
+            // Redirect directly to the dashboard
+            window.location.href = './dashboard.html';
+        });
+    </script>
+
+</body>
+</html>
